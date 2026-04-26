@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: opc-course-registration
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.0
+    # 自动创建PostgreSQL数据库
+    preDeployCommand: "python -c 'from app import init_db; init_db()'"
